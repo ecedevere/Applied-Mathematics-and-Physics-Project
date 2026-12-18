@@ -185,6 +185,8 @@ st.write('Step count calculated using Fourier analysis (steps):', round(steps_fo
 st.write('Step length (cm), calculated from filtered steps (cm):', round(step_length_filter))
 st.write('Step length (cm), calculated from Fourier steps (cm):', round(step_length_fourier))
 
+st.write('Difference in step count: The Fourier method uses one frequency for the entire measurement, while the filtering method takes changes in the signal over time into account')
+
 ############ COMPARISON WITH IPHONE AND APPLE WATCH
 st.subheader('Comparison with iPhone and Apple Watch:')
 
