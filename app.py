@@ -28,7 +28,7 @@ lat1 = df['Latitude (°)'].mean()
 lon1 = df['Longitude (°)'].mean()
 
 # map
-my_map = folium.Map(location=[lat1, lon1], zoom_start=15)
+my_map = folium.Map(location=[lat1, lon1], zoom_start=16)
 
 # route
 folium.PolyLine(df[['Latitude (°)', 'Longitude (°)']], color='blue', weight=3.5, opacity=1).add_to(my_map)
