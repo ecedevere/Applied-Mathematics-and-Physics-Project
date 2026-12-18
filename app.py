@@ -4,7 +4,8 @@ import matplotlib.pyplot as plt
 import streamlit as st
 from streamlit_folium import st_folium
 from math import radians, cos, sin, asin, sqrt
-import folium 
+import folium
+from scipy.signal import butter,filtfilt
 
 # How to run a project: streamlit run app.py
 # st.subheader('xxx:')
@@ -15,9 +16,57 @@ st.title('Project')
 ############ FILTERING ACCELERATION (Y-AXIS)
 st.subheader('Filtering the y-component of acceleration data:')
 
+acc = pd.read_csv('./Data/LinAcc.csv')
 
+# remove the start where the app was initialized (first 2 minutes)
+acc = acc[acc['Time (s)'] >= 120]
+acc = acc.reset_index(drop=True)
 
+# filtering using low-pass Butterworth:
+def butter_lowpass_filter(data, cutoff, fs, nyq, order):
+    normal_cutoff = cutoff / nyq
+    b, a = butter(order, normal_cutoff, btype='low', analog=False)
+    y = filtfilt(b, a, data)
+    return y
 
+# parameters for filter:
+# length of the data
+T = acc['Time (s)'].max() - acc['Time (s)'].min() 
+# number of data points
+n = len(acc['Time (s)'])
+# sampling frequency (assumed to be constant)
+f_s = n/T
+# Nyquist frequency
+nyq = f_s/2
+order = 3
+# cut-off frequency (2.5Hz)
+cutoff = 1/0.4
+
+acc['acc_filt'] = butter_lowpass_filter(acc['Y (m/s^2)'], cutoff, f_s, nyq, order)
+
+# count steps:
+acc['acc_diff'] = acc['acc_filt'].diff() #Peräkkäisten arvojen erotus
+
+cross_zero = 0
+peaks = 0
+for i in range(n-1): 
+    if acc['acc_diff'].iloc[i]/acc['acc_diff'].iloc[i+1] < 0:
+        peaks = peaks + 1
+    if acc['acc_filt'].iloc[i]/acc['acc_filt'].iloc[i+1] < 0:
+        cross_zero = cross_zero + 1
+
+steps_filter = int(cross_zero / 2)
+
+# graph of filtered acceleration
+fig = plt.figure(figsize=(10, 4))
+plt.plot(acc['Time (s)'], acc['acc_filt'], linewidth=0.8)
+plt.xlabel('Time (s)')
+plt.ylabel('Filtered a_y (m/s^2)')
+plt.grid(True)
+st.pyplot(fig)
+
+############ POWER SPECTRUM (FOURIER ANALYSIS)
+st.subheader('Power spectrum of the y-component:')
 
 ############ MAP PART
 st.subheader('Map image:')
@@ -86,6 +135,6 @@ st.write('Time (s):', round(total_time, 1))
 st.write('Time (min):', round(total_time/60, 1))
 st.write('Average speed (m/s):', round(avg_speed, 2))
 st.write('Average speed  (km/h):', round(avg_speed * 3.6, 2))
-st.write('Step count calculated using filtering (steps):')
+st.write('Step count calculated using filtering (steps):', round(steps_filter))
 st.write('Step count calculated using Fourier analysis (steps):')
 st.write('Step length (cm):')
