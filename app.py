@@ -66,3 +66,14 @@ df['dt'] = df['Time (s)'].diff()
 df['speed_calc'] = df['distance_calc'] * 1000 / df['dt']
 df['speed_calc'] = df['speed_calc'].fillna(0)
 
+############ INFO PRINTING
+
+st.subheader('Results:')
+st.write('Total distance (km):', round(total_km, 3))
+st.write('Time (s):', round(total_time, 1))
+st.write('Time (min):', round(total_time/60, 1))
+st.write('Average speed (m/s):', round(avg_speed, 2))
+st.write('Average speed  (km/h):', round(avg_speed * 3.6, 2))
+st.write('Step count calculated using filtering (steps):')
+st.write('Step count calculated using Fourier analysis (steps):')
+st.write('Step length (cm):')
