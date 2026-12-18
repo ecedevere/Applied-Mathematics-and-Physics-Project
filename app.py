@@ -12,8 +12,15 @@ import folium
 
 st.title('Project')
 
+############ FILTERING ACCELERATION (Y-AXIS)
+st.subheader('Filtering the y-component of acceleration data:')
+
+
+
+
+
 ############ MAP PART
-st.header('Map image:')
+st.subheader('Map image:')
 
 df=pd.read_csv('./Data/Location.csv')
 
