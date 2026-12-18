@@ -156,8 +156,6 @@ df['speed_calc'] = df['distance_calc'] * 1000 / df['dt']
 df['speed_calc'] = df['speed_calc'].fillna(0)
 
 ############ INFO PRINTING
-
-# calculate the values (total distance, time, average speed)
 total_km = df['total_distance'].iloc[-1]
 total_time = df['Time (s)'].iloc[-1] - df['Time (s)'].iloc[0]
 avg_speed = total_km * 1000 / total_time
@@ -176,3 +174,26 @@ st.write('Step count calculated using filtering (steps):', round(steps_filter))
 st.write('Step count calculated using Fourier analysis (steps):', round(steps_fourier ))
 st.write('Step length (cm), calculated from filtered steps (cm):', round(step_length_filter))
 st.write('Step length (cm), calculated from Fourier steps (cm):', round(step_length_fourier))
+
+############ COMPARISON WITH IPHONE AND APPLE WATCH
+st.subheader('Comparison with iPhone and Apple Watch:')
+
+# watch values (from the Fitness app screenshot)
+watch_distance = 400
+watch_time = 6 * 60 + 7
+watch_speed = 1000 / (15 * 60 + 17)
+
+comparison = pd.DataFrame({
+    'Phyphox GPS (this analysis)': [f'{total_m:.0f}', f'{total_time:.0f}', f'{avg_speed:.2f}', f'{avg_speed * 3.6:.2f}'],
+    'Apple Watch': [f'{watch_distance:.0f}', f'{watch_time:.0f}', f'{watch_speed:.2f}', f'{watch_speed * 3.6:.2f}']
+}, index=['Distance (m)', 'Time (s)', 'Average speed (m/s)', 'Average speed (km/h)'])
+st.table(comparison)
+
+col1, col2, col3 = st.columns([1, 2, 1])
+
+with col2:
+    st.image(
+        'https://raw.githubusercontent.com/ecedevere/Applied-Mathematics-and-Physics-Project/refs/heads/main/Data%20from%20iphone%20and%20watch/picture_phone_watch.PNG',
+        caption='Outdoor Walk recorded with Apple Watch (Fitness app on iPhone)',
+        width=450
+    )
