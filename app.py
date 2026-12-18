@@ -16,7 +16,7 @@ st.title('Project')
 ############ FILTERING ACCELERATION (Y-AXIS)
 st.subheader('Filtering the y-component of acceleration data:')
 
-acc = pd.read_csv('./Data/LinAcc.csv')
+acc = pd.read_csv('https://raw.githubusercontent.com/ecedevere/Applied-Mathematics-and-Physics-Project/refs/heads/main/Data/LinAcc.csv')
 
 # remove the start where the app was initialized (first 2 minutes)
 acc = acc[acc['Time (s)'] >= 120]
@@ -106,7 +106,7 @@ st.pyplot(fig)
 ############ MAP PART
 st.subheader('Map image:')
 
-df=pd.read_csv('./Data/Location.csv')
+df=pd.read_csv('https://raw.githubusercontent.com/ecedevere/Applied-Mathematics-and-Physics-Project/refs/heads/main/Data/Location.csv')
 
 # remove the start where the app was initialized (first 2 minutes)
 df = df[df['Time (s)'] >= 120]
