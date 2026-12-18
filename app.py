@@ -63,6 +63,7 @@ df['total_distance'] = df['distance_calc'].cumsum()
 total_km = df['total_distance'].iloc[-1]
 total_time = df['Time (s)'].iloc[-1] - df['Time (s)'].iloc[0]
 avg_speed = total_km * 1000 / total_time
+total_m = total_km * 1000
 
 # count speed (m/s) between points
 df['dt'] = df['Time (s)'].diff()
@@ -73,6 +74,7 @@ df['speed_calc'] = df['speed_calc'].fillna(0)
 
 st.subheader('Results:')
 st.write('Total distance (km):', round(total_km, 3))
+st.write('Total distance (m):', round(total_m))
 st.write('Time (s):', round(total_time, 1))
 st.write('Time (min):', round(total_time/60, 1))
 st.write('Average speed (m/s):', round(avg_speed, 2))
