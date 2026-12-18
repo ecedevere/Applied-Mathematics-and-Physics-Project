@@ -11,10 +11,11 @@ from scipy.signal import butter,filtfilt
 # st.subheader('xxx:')
 # st.header('xxx:')
 
-st.title('Project')
+st.title('📋Project:')
+st.title('walking slow -> faster -> fast')
 
 ############ FILTERING ACCELERATION (Y-AXIS)
-st.subheader('Filtering the y-component of acceleration data:')
+st.subheader('🔵 Filtering the y-component of acceleration data:')
 
 acc = pd.read_csv('https://raw.githubusercontent.com/ecedevere/Applied-Mathematics-and-Physics-Project/refs/heads/main/Data/LinAcc.csv')
 
@@ -76,7 +77,7 @@ plt.grid(True)
 st.pyplot(fig)
 
 ############ POWER SPECTRUM (FOURIER ANALYSIS)
-st.subheader('Power spectrum of the y-component:')
+st.subheader('🔵 Power spectrum of the y-component:')
 
 signal = acc['Y (m/s^2)']
 t = acc['Time (s)']
@@ -114,7 +115,7 @@ plt.grid(True)
 st.pyplot(fig)
 
 ############ MAP PART
-st.subheader('Map image:')
+st.subheader('🔵 Map image:')
 
 df=pd.read_csv('https://raw.githubusercontent.com/ecedevere/Applied-Mathematics-and-Physics-Project/refs/heads/main/Data/Location.csv')
 
@@ -173,7 +174,7 @@ total_m = total_km * 1000
 step_length_filter = total_m / steps_filter * 100
 step_length_fourier = total_m / steps_fourier * 100
 
-st.subheader('Results:')
+st.subheader('🔵 Results:')
 st.write('Total distance (km):', round(total_km, 3))
 st.write('Total distance (m):', round(total_m))
 st.write('Time (s):', round(total_time, 1))
@@ -188,7 +189,7 @@ st.write('Step length (cm), calculated from Fourier steps (cm):', round(step_len
 st.write('Difference in step count: The Fourier method uses one frequency for the entire measurement, while the filtering method takes changes in the signal over time into account')
 
 ############ COMPARISON WITH IPHONE AND APPLE WATCH
-st.subheader('Comparison with iPhone and Apple Watch:')
+st.subheader('🔵 Comparison with iPhone and Apple Watch:')
 
 # watch values (from the Fitness app screenshot)
 watch_distance = 400
