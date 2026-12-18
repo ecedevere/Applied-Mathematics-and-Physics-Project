@@ -14,9 +14,12 @@ st.title('Project')
 
 ############ MAP PART
 st.header('Map image:')
+
 df=pd.read_csv('./Data/Location.csv')
 
-# time when actual measure started
+# remove the start where the app was initialized (first 2 minutes)
+df = df[df['Time (s)'] >= 120]
+# remove inaccurate gps point
 df = df[df['Horizontal Accuracy (m)'] < 10].reset_index(drop=True)
 
 # latitude (taken from recorded data)
