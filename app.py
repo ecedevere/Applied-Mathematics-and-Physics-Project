@@ -68,6 +68,41 @@ st.pyplot(fig)
 ############ POWER SPECTRUM (FOURIER ANALYSIS)
 st.subheader('Power spectrum of the y-component:')
 
+signal = acc['Y (m/s^2)']
+t = acc['Time (s)']
+
+N = len(signal)
+
+# total monitoring period
+time_interval = (np.max(t) - np.min(t))
+# time between two measurement points
+dt =time_interval/(N-1) # assume to be constant 
+# fast Fourier transform (FFT)
+fourier = np.fft.fft(signal,N)
+
+# power spectrum
+psd = fourier * np.conj(fourier) / N
+
+# frequencies
+freq = np.fft.fftfreq(N, dt)
+
+# only positive frequencies
+L = np.arange(1, np.floor(N/2), dtype='int')
+# dominant frequency or eli step frequency
+f_max = freq[L][np.argmax(psd[L].real)]
+
+# counting steps
+steps_fourier = int(round(time_interval * f_max))
+
+# graph of the power spectrum
+fig = plt.figure(figsize=(10, 4))
+plt.plot(freq[L], psd[L].real)
+plt.xlim(0, 6)
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Power')
+plt.grid(True)
+st.pyplot(fig)
+
 ############ MAP PART
 st.subheader('Map image:')
 
@@ -136,5 +171,5 @@ st.write('Time (min):', round(total_time/60, 1))
 st.write('Average speed (m/s):', round(avg_speed, 2))
 st.write('Average speed  (km/h):', round(avg_speed * 3.6, 2))
 st.write('Step count calculated using filtering (steps):', round(steps_filter))
-st.write('Step count calculated using Fourier analysis (steps):')
+st.write('Step count calculated using Fourier analysis (steps):', round(steps_fourier ))
 st.write('Step length (cm):')
