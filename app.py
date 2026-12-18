@@ -23,7 +23,7 @@ acc = acc[acc['Time (s)'] >= 120]
 acc = acc.reset_index(drop=True)
 
 # filtering using low-pass Butterworth:
-def butter_lowpass_filter(data, cutoff, fs, nyq, order):
+def butter_lowpass_filter(data, cutoff, f_s, nyq, order):
     normal_cutoff = cutoff / nyq
     b, a = butter(order, normal_cutoff, btype='low', analog=False)
     y = filtfilt(b, a, data)
@@ -42,10 +42,20 @@ order = 3
 # cut-off frequency (2.5Hz)
 cutoff = 1/0.4
 
+# which component shows walking best:
+st.write('Which acceleration component shows walking best?:')
+std_table = pd.DataFrame({'Standard deviation': [
+    round(butter_lowpass_filter(acc['X (m/s^2)'], cutoff, f_s, nyq, order).std(), 2),
+    round(butter_lowpass_filter(acc['Y (m/s^2)'], cutoff, f_s, nyq, order).std(), 2),
+    round(butter_lowpass_filter(acc['Z (m/s^2)'], cutoff, f_s, nyq, order).std(), 2)]},
+    index=['X', 'Y', 'Z'])
+st.table(std_table)
+st.write('The y-component has the biggest amplitude, so it shows the walking movement best.')
+
 acc['acc_filt'] = butter_lowpass_filter(acc['Y (m/s^2)'], cutoff, f_s, nyq, order)
 
 # count steps:
-acc['acc_diff'] = acc['acc_filt'].diff() #Peräkkäisten arvojen erotus
+acc['acc_diff'] = acc['acc_filt'].diff()
 
 cross_zero = 0
 peaks = 0
