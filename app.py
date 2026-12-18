@@ -150,18 +150,20 @@ for i in range(len(df)-1):
 # the whole route (for graph)
 df['total_distance'] = df['distance_calc'].cumsum()
 
-# calculate the values (total distance, time, average speed)
-total_km = df['total_distance'].iloc[-1]
-total_time = df['Time (s)'].iloc[-1] - df['Time (s)'].iloc[0]
-avg_speed = total_km * 1000 / total_time
-total_m = total_km * 1000
-
 # count speed (m/s) between points
 df['dt'] = df['Time (s)'].diff()
 df['speed_calc'] = df['distance_calc'] * 1000 / df['dt']
 df['speed_calc'] = df['speed_calc'].fillna(0)
 
 ############ INFO PRINTING
+
+# calculate the values (total distance, time, average speed)
+total_km = df['total_distance'].iloc[-1]
+total_time = df['Time (s)'].iloc[-1] - df['Time (s)'].iloc[0]
+avg_speed = total_km * 1000 / total_time
+total_m = total_km * 1000
+step_length_filter = total_m / steps_filter * 100
+step_length_fourier = total_m / steps_fourier * 100
 
 st.subheader('Results:')
 st.write('Total distance (km):', round(total_km, 3))
@@ -172,4 +174,5 @@ st.write('Average speed (m/s):', round(avg_speed, 2))
 st.write('Average speed  (km/h):', round(avg_speed * 3.6, 2))
 st.write('Step count calculated using filtering (steps):', round(steps_filter))
 st.write('Step count calculated using Fourier analysis (steps):', round(steps_fourier ))
-st.write('Step length (cm):')
+st.write('Step length (cm), calculated from filtered steps (cm):', round(step_length_filter))
+st.write('Step length (cm), calculated from Fourier steps (cm):', round(step_length_fourier))
